@@ -1,6 +1,6 @@
 ---
 name: go-web-init
-description: "Initialise, build and maintain Go web applications using the user's preferred lightweight stack: Go, Datastar, Tailwind CSS, local browser assets, html/template, Make and Air. Use whenever the user wants to scaffold, start, extend or fix a Go web app or web UI, mentions Datastar with Go, Tailwind with html/template, or asks for a small server-rendered Go project, even if they don't name this skill."
+description: "Initialise, build and maintain Go web applications using the user's preferred lightweight stack: Go stdlib, html/template, server-rendered HTML fragments, vanilla JavaScript with web components, raw CSS, local browser assets, Make and Air. Use whenever the user wants to scaffold, start, extend or fix a Go web app or web UI, mentions server-rendered fragments or hypermedia-style updates with Go, or asks for a small server-rendered Go project, even if they don't name this skill."
 ---
 
 # Go Web Projects
@@ -10,8 +10,8 @@ Create and maintain small, conventional Go web applications using the user's pre
 ## Conventions (read before implementing)
 
 - Go code: `references/go-conventions.md`
-- HTML templates and Tailwind: `references/html-tailwind-conventions.md`
-- Datastar: invoke the `datastar` skill first, when available, then read `references/datastar-conventions.md`. Project rules here override the skill's generic guidance (for example, the skill's CDN script tag).
+- HTML templates: `references/html-conventions.md`
+- Vanilla JavaScript, web components and raw CSS: `references/js-css-conventions.md`
 
 General engineering rules (dependencies, testing, planning) come from the project's AGENTS.md and are not repeated here.
 
@@ -26,6 +26,12 @@ Clarify only what is needed:
 
 Do not add infrastructure or features speculatively.
 
+## Dependencies
+
+- Default to zero third-party Go dependencies: `net/http` (Go 1.22+ `ServeMux`) and `html/template` are enough.
+- No frontend framework, no bundler, no CDN. Hand-written JavaScript and raw CSS served from local assets.
+- Add dependencies only when the project demands something the stdlib cannot do, and get approval first.
+
 ## Preferred Layout
 
 Use this as a starting point, not mandatory architecture:
@@ -34,12 +40,11 @@ Use this as a starting point, not mandatory architecture:
 project/
 ├── assets/
 │   ├── css/
-│   │   ├── input.css
 │   │   └── index.css
 │   ├── html/
 │   │   └── index.html
 │   └── js/
-│       └── datastar.js
+│       └── main.js
 ├── go.mod
 ├── main.go
 ├── Makefile
@@ -48,39 +53,30 @@ project/
 
 - Keep browser-facing assets, including HTML templates, under `assets/`.
 - Keep templates in separate files under `assets/html/`.
-- Use Go's html/template for HTML rendering.
+- Use Go's `html/template` for HTML rendering. Server-rendered HTML fragments take priority over building HTML in JavaScript.
+- Embed assets with `//go:embed` so the built binary serves everything locally.
 - Add directories and packages only when responsibilities justify them.
 - Ensure the application serves the local assets correctly.
 
-## Browser-Side Dependencies
+## Frontend Assets
 
-- Obtain the bundle from Datastar's official distribution and save it as `assets/js/datastar.js`.
-- Serve it locally. No CDN at runtime.
-- Record the bundle version and source. Do not invent versions or reuse stale copies.
+- JavaScript: plain ES modules under `assets/js/`, entry point `main.js`. No build step. Fetch Go-rendered fragments and swap them into the DOM; use web components for reusable, interactive UI.
+- CSS: hand-written raw CSS under `assets/css/`, entry point `index.css`. Design tokens as CSS custom properties. No Tailwind, no preprocessor.
+- Everything is a source file — there is no frontend build step to run.
 
-## Tailwind CSS Setup
-
-Use the Tailwind CSS CLI workflow.
-
-Create `assets/css/input.css`:
-
-```css
-@import "tailwindcss";
-```
-
-Create `Makefile`:
+## Makefile
 
 ```makefile
 dev:
-	@$(MAKE) -j2 watch-css watch-go
+	@air
 
-watch-css:
-	tailwindcss -i assets/css/input.css -o assets/css/index.css --watch
+build:
+	@go build -o bin/app .
 
-watch-go:
-	air
+test:
+	@go test ./...
 
-.PHONY: dev watch-css watch-go
+.PHONY: dev build test
 ```
 
 Create `.air.toml`:
@@ -100,24 +96,18 @@ tmp_dir = "tmp"
   time = false
 ```
 
-Create `tailwind.config.js` (needed for user's neovim autocompletion):
-
-```javaScript
-module.exports = {
-  content: ["./assets/html/**/*.html"],
-};
-```
-
-- `tailwindcss` and `air` are development tools installed separately. Check the installed Tailwind CLI version and confirm it is v4.
-- `assets/css/index.css` is a build output. Whether to commit it depends on the deployment workflow; ask if uncertain.
+- `air` is a development tool installed separately.
+- `assets/css/index.css` and `assets/js/main.js` are sources, not build outputs.
 
 ## Completion Checklist
 
 1. Verify the Go module and entry point.
-2. Verify local Datastar assets are present and served.
-3. Verify the Tailwind CLI generates CSS.
+2. Verify templates render and fragments are served; verify the JavaScript wiring for fragment swapping.
+3. Verify local JS and CSS assets are present and served.
 4. Verify `air` builds and runs the application.
-5. Run `djlint` on modified templates (see the HTML reference).
+5. Run `djlint` on modified templates: `djlint <templates> --configuration ~/.djlintrc`
+   (the config is NOT auto-loaded from `~`), then `--reformat --configuration ~/.djlintrc`
+   and diff/review the result (see the HTML reference).
 6. Run `go fmt` and `go test ./...`.
 7. Explain required tools, generated files and startup steps.
 

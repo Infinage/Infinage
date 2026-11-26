@@ -73,7 +73,7 @@ These guidelines apply to all projects unless project-specific instructions expl
 - Investigation does not imply approval to implement the resulting solution.
 - For small, straightforward changes, work directly without unnecessary planning.
 - Summarise changes, tests performed, and outstanding concerns.
-- For Go web applications using Go, Datastar and Tailwind CSS, new or existing, invoke the `go-web-init` skill and read its relevant convention references before implementation. It will direct you to the `datastar` skill for Datastar work.
+- For Go web applications, new or existing, invoke the `go-web-init` skill and read its relevant convention references before implementation.
 
 ## When Stuck
 

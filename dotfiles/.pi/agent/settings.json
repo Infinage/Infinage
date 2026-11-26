@@ -1,11 +1,12 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.7.0",
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:pi-agent-browser-native",
     "npm:billion-context-pi",
     "npm:@gotgenes/pi-permission-system",
-    "npm:pi-web-access"
+    "npm:pi-web-access",
+    "npm:modern-web-guidance"
   ],
   "defaultProvider": "opencode-go",
   "defaultModel": "glm-5.3-flash",
@@ -14,11 +15,9 @@
     "openrouter/google/gemini-3.5-flash-lite": "minimal"
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0",
-    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.30",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "42.0.0",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.88.0"
+    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.47",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "46.1.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
   },
   "tuiMode": "regular"
 }

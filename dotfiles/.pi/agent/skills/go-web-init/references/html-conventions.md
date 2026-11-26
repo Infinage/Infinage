@@ -1,10 +1,10 @@
-# HTML and Tailwind Conventions
+# HTML Conventions
 
 ## HTML
 
 - Use Go's `html/template`; keep templates under `assets/html/`.
 - Prefer semantic HTML and native browser capabilities. Use built-in form validation before custom JavaScript.
-- Keep markup accessible. Use JavaScript only when native HTML and Datastar cannot provide the behaviour.
+- Keep markup accessible. Use JavaScript only when native HTML cannot provide the behaviour.
 - Build pages from small, reusable template fragments where that improves clarity. Avoid deeply nested conditionals and duplicated markup.
 - Use two spaces for indentation.
 - Keep source lines within 80 characters.
@@ -21,11 +21,10 @@ One attribute per line, even for short attributes. Keep simple values on one lin
 ```html
 <section
   id="main"
-  class="space-y-4"
+  class="stack"
 >
   <tr
-    class="bg-gray-100 dark:bg-gray-900/50 border-y border-gray-200
-      dark:border-gray-800"
+    class="row row--striped"
   >
     ...
   </tr>
@@ -36,9 +35,7 @@ The same formatting applies to SVG elements and their attributes:
 
 ```html
 <svg
-  class="w-6 h-6 shrink-0 group-hover:text-blue-600
-    dark:group-hover:text-blue-400 transition"
-  data-class="view === 'dictionary' ? 'text-blue-500' : ''"
+  class="icon icon--inline"
   fill="none"
   stroke="currentColor"
   viewBox="0 0 24 24"
@@ -55,20 +52,7 @@ The same formatting applies to SVG elements and their attributes:
 </svg>
 ```
 
-## Tailwind CSS (v4)
-
-- Use Tailwind utility classes for styling. Prefer utilities over custom CSS.
-- Entry point is `assets/css/input.css`:
-
-  ```css
-  @import "tailwindcss";
-  ```
-
-- Generate `assets/css/index.css` with the Tailwind CLI.
-- Prefer utilities over unnecessary custom CSS.
-- Use responsive utilities and check mobile and desktop layouts.
-- Keep class lists readable; break long values across lines.
-- Do not create abstractions for markup used only once.
+Do not create abstractions for markup used only once.
 
 ## Formatting Check
 
@@ -79,3 +63,13 @@ djlint assets/html/app.html --reformat --configuration ~/.djlintrc
 ```
 
 Replace the filename with the actual modified template paths. Review the output and ensure Go template syntax and preferred formatting are preserved.
+
+Notes:
+
+- `~/.djlintrc` is a global config and is **not** auto-discovered — it only
+  applies when passed via `--configuration`. Without the flag, djlint falls
+  back to built-in defaults (and do not pass `--profile` manually; the config
+  already sets it).
+- `--reformat` runs the linter and applies formatting in one pass. Afterwards,
+  diff the modified files to verify only intended formatting changed, and
+  fix any remaining reported issues before claiming the templates are clean.

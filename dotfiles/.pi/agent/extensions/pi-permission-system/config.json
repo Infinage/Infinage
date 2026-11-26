@@ -1,4 +1,5 @@
 {
+  "doublePressToConfirm": true,
   "$schema": "https://raw.githubusercontent.com/gotgenes/pi-permission-system/main/schemas/permissions.schema.json",
   "debugLog": false,
   "permissionReviewLog": true,
@@ -10,12 +11,24 @@
       "*.env": "deny",
       "*.env.*": "deny",
       "~/.ssh/*": "deny",
-      "~/.gnupg/*": "deny"
+      "~/.gnupg/*": "deny",
+      "/mnt/personal/obsidian": "deny",
+      "/mnt/personal/obsidian/*": "deny"
+    },
+    "path_write": {
+      "*": "ask",
+      "/dev/null": "allow",
+      "/mnt/personal/obsidian": "deny",
+      "/mnt/personal/obsidian/*": "deny",
+      "~/.pi/agent/extensions/*": "ask",
+      "/mnt/personal/projects/infinage/dotfiles/.pi/agent/extensions/*": "ask",
+      "*/.pi/extensions/pi-permission-system/*": "ask"
     },
     "external_directory": "ask",
     "external_directory_read": {
       "*": "ask",
-      "~/.pi/agent/*": "allow"
+      "~/.pi/agent/*": "allow",
+      "~/.agents/*": "allow"
     },
     "bash": {
       "*": "ask",
@@ -34,6 +47,18 @@
       "file *": "allow",
       "diff *": "allow",
       "rg *": "allow",
+      "sed *": "allow",
+      "awk *": "allow",
+      "find *": "allow",
+      "for *": "allow",
+      "while *": "allow",
+      "until *": "allow",
+      "if *": "allow",
+      "case *": "allow",
+      "break": "allow",
+      "continue": "allow",
+      "sleep *": "allow",
+      "printf *": "allow",
       "date *": "allow",
       "du *": "allow",
       "man *": "allow",
@@ -52,12 +77,18 @@
       "git ls-tree *": "allow",
       "git ls-files *": "allow",
       "git rev-parse *": "allow",
+      "git rev-list *": "allow",
+      "git cat-file *": "allow",
+      "git reflog *": "allow",
+      "git diff-tree *": "allow",
+      "git merge-base *": "allow",
       "go version": "allow",
       "go test *": "allow",
       "go fmt *": "allow",
       "go vet *": "allow",
       "go doc *": "allow",
-      "go build *": "allow"
+      "go build *": "allow",
+      "gofmt *": "allow"
     },
     "skill": {
       "*": "allow"
@@ -76,6 +107,9 @@
     "acp_delegate": "allow",
     "acp_delegate_wait": "allow",
     "search_context": "allow",
-    "fetch_content": "allow"
+    "tool_search": "allow",
+    "fetch_content": "allow",
+    "get_search_content": "allow",
+    "web_search": "allow"
   }
 }

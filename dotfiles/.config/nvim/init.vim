@@ -22,8 +22,8 @@ Plug 'nvim-treesitter/nvim-treesitter-textobjects'
 Plug 'https://codeberg.org/andyg/leap.nvim.git'
 Plug 'windwp/nvim-autopairs'
 Plug 'andymass/vim-matchup'
-Plug 'WillEhrendreich/datastar.nvim'
 Plug 'windwp/nvim-ts-autotag'
+Plug 'mattn/emmet-vim'
 call plug#end()
 
 " Setup lualine
@@ -118,7 +118,7 @@ vim.lsp.config('tailwindcss', {
 
 -- Enable all required LSP configs
 vim.lsp.enable({'clangd', 'jedi_language_server', 'bashls', 'lua_ls', 'cmake', 
-  'gopls', 'eslint', 'html', 'tailwindcss', 'ts_ls', 'cssls'})
+  'gopls', 'eslint', 'html', 'tailwindcss', 'ts_ls', 'cssls', 'zls'})
 
 -- Setup autocompletion
 cmp.setup {
@@ -132,7 +132,6 @@ cmp.setup {
   }),
   sources = {
     { name = 'nvim_lsp' },
-    { name = 'datastar' },
     {  name = 'buffer',
         option = {
             get_bufnrs = function()
@@ -161,7 +160,7 @@ lua << EOF
 local ts_supported = { 
     "cpp", "lua", "python", "vim", "vimdoc", "bash", "markdown", 
     "markdown_inline", "cmake", "xml", "json", "dockerfile", 
-    "javascript", "query", "yaml", "go", "html", "css"
+    "javascript", "query", "yaml", "go", "html", "css", "zig"
 }
 
 require("nvim-treesitter.install").prefer_git = true
@@ -292,7 +291,7 @@ set softtabstop=4
 " Custom Whitespace Javascript, Typescript, HTML, JSON
 augroup custom_indentation
     autocmd!
-    autocmd Filetype javascript,typescript,html,json,vim setlocal tabstop=2 shiftwidth=2 softtabstop=2
+    autocmd Filetype javascript,typescript,html,json,vim,css setlocal tabstop=2 shiftwidth=2 softtabstop=2
 augroup END
 
 " Highlight cursor line underneath the cursor horizontally (disabled for perf)
@@ -343,9 +342,6 @@ set updatetime=100
 
 " Setup auto pairs in nvim
 lua require("nvim-autopairs").setup()
-
-" Setup support for datastar
-lua require("datastar").setup()
 
 " Setup support for nvim-ts-autotag
 lua require('nvim-ts-autotag').setup()
@@ -973,3 +969,24 @@ augroup highlight_yank
   autocmd!
   autocmd TextYankPost * silent! lua vim.highlight.on_yank { higroup="IncSearch", timeout=250 }
 augroup END
+
+" Settings for emmet-vim
+let g:user_emmet_install_global = 0
+autocmd FileType html,css EmmetInstall
+let g:user_emmet_settings = {
+\  'html': {
+\    'snippets': {
+\      'html:5': "<!DOCTYPE html>\n"
+\              ."<html lang=\"en\">\n"
+\              ."<head>\n"
+\              ."\t<meta charset=\"utf-8\">\n"
+\              ."\t<title></title>\n"
+\              ."\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n"
+\              ."\t<link rel=\"stylesheet\" href=\"index.css\">\n"
+\              ."\t<script src=\"index.js\" type=\"module\" defer></script>\n"
+\              ."</head>\n"
+\              ."<body>\n\t${child}|\n</body>\n"
+\              ."</html>",
+\    },
+\  },
+\}

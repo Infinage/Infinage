@@ -25,6 +25,16 @@ import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
  * - PI_CMD_SUMMARY_MODEL="provider/id" (e.g. "ollama/qwen3.5:4b") uses a
  *   cheaper summarizer model instead of the current model; unknown ids
  *   fall back to the current model.
+ *
+ * Migration reminder (added 2026-11-26): upstream gotgenes/pi-packages#654
+ * "add contextual natural-language explanations to ask prompts" has designed
+ * an official seam for exactly this — a `PromptAnnotation` slot already
+ * exists in the service surface, but `registerAnnotator` is not shipped yet
+ * (maintainer: "decided and half-built, not shipped"). The LLM call will
+ * live in a downstream extension by design, so this file stays but should
+ * port from the permissions:ui_prompt broadcast + widget to the official
+ * annotator registry once it lands. Check the pi-permission-system
+ * CHANGELOG or subscribe to the issue, then retire the fallback paths.
  */
 
 const WIDGET_KEY = "cmd-summary";
@@ -210,7 +220,7 @@ export default function (pi: ExtensionAPI) {
           systemPrompt: SYSTEM_PROMPT,
           messages: [{ role: "user", content: command, timestamp: Date.now() }],
         },
-        { maxTokens: 120, signal, sessionId: ctx.sessionManager.getSessionId() }
+        { maxTokens: 120, signal, sessionId: ctx.sessionManager.getSessionId(), reasoningEffort: "minimal" }
       );
       clearTimeout(timer);
       clearPlaceholder();

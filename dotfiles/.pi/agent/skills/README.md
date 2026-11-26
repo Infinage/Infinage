@@ -3,8 +3,7 @@
   are symlinks into here so dotfiles stays the single source of truth.
   These are SELF-BUILT or LOCALLY-ADAPTED skills — do not replace them blindly:
 
-    - datastar               self-built (own Datastar conventions)
-    - go-web-init            self-built (personal Go+Datastar+Tailwind stack)
+    - go-web-init            self-built (personal Go+Tailwind stack)
     - show-me                adapted from humanlayer/skills: upstream sets
                              disable-model-invocation:true; local copy enables
                              model invocation with a broader description
