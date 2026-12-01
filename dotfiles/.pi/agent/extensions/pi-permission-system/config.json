@@ -3,13 +3,14 @@
   "$schema": "https://raw.githubusercontent.com/gotgenes/pi-permission-system/main/schemas/permissions.schema.json",
   "debugLog": false,
   "permissionReviewLog": true,
-  "yoloMode": false,
   "permission": {
     "*": "ask",
     "path": {
       "*": "allow",
       "*.env": "deny",
       "*.env.*": "deny",
+      "~/.pi/agent/auth.json": "deny",
+      "*auth.json": "deny",
       "~/.ssh/*": "deny",
       "~/.gnupg/*": "deny",
       "/mnt/personal/obsidian": "deny",

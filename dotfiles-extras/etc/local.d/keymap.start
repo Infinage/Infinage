@@ -1,2 +1,0 @@
-#!/bin/sh
-loadkeys /etc/esc-caps-swap.map

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Cross-platform copy helper
 
 # If $* is non empty use that, else use cat

@@ -10,3 +10,15 @@ dotfiles/.config/*
 !dotfiles/.config/nvim
 !dotfiles/.config/clangd
 !dotfiles/.config/qutebrowser
+
+# Ignore everything under 'dotfiles/.pi' except the tracked config/extensions/skills
+# (pi writes logs, sessions, auth, npm caches etc. here)
+dotfiles/.pi/*
+!dotfiles/.pi/agent
+
+dotfiles/.pi/agent/*
+!dotfiles/.pi/agent/AGENTS.md
+!dotfiles/.pi/agent/extensions
+!dotfiles/.pi/agent/keybindings.json
+!dotfiles/.pi/agent/settings.json
+!dotfiles/.pi/agent/skills

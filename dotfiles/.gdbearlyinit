@@ -1,3 +1,0 @@
-set startup-quietly on
-set debuginfod enabled on
-set index-cache enabled on

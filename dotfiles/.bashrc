@@ -7,40 +7,6 @@ export LANG=en_US.UTF-8
 # Useful utilities defined here
 export PATH="$HOME/bin:$PATH"
 
-# Add NPM packages to path
-export PATH="$HOME/.local/share/pnpm/bin:$PATH"
-
-# Add vcpkg configs
-export VCPKG_ROOT=$HOME/vcpkg
-export PATH=$VCPKG_ROOT:$PATH
-
-# Emscripten configs
-# git clone https://github.com/emscripten-core/emsdk.git ~/emsdk
-# ~/emsdk/emsdk install latest && ~/emsdk/emsdk activate latest
-export PATH=$PATH:${HOME}/emsdk:${HOME}/emsdk/upstream/emscripten
-
-# Go stuff
-export GOPATH="$HOME/go"
-export TINYGOPATH="/opt/tinygo"
-export PATH="$PATH:$GOPATH/bin:$TINYGOPATH/bin"
-
-# Tinygo stuff (picked from tinygo info arduino)
-tinygo-setup() {
-    export GOPATH="$HOME/tinygo"
-    export GOROOT="/home/kael/.cache/tinygo/goroot-3b8671b5fdffd568bf0bc4329170b7a4a30a5ed64fe6391d8db4bf4c92a9fff2"
-
-    export GOOS=linux
-    export GOARCH=arm
-
-    export GOFLAGS="-tags=avr,baremetal,linux,arm,atmega328p,atmega,avr5,arduino_uno,tinygo,purego,osusergo,math_big_pure_go,gc.conservative,scheduler.none,tinygo.unwind.setjmp,serial.uart,tinygo.unicore"
-}
-
-# Termux specific
-if [ -n "$TERMUX_VERSION" ]; then
-  export XDG_RUNTIME_DIR="${TERMUX__PREFIX}/tmp"
-  mkdir -p "$XDG_RUNTIME_DIR"
-fi
-
 # Move cursor and navigate history without reaching for arrow keys
 # Note: We can jump forward and backward words by Alt-f and Alt-b
 bind '"\C-h": backward-char'
@@ -52,13 +18,10 @@ bind '"\C-j": next-history'
 alias l='ls -larth --color=auto --human-readable'
 alias ls='ls -a --color=auto'
 alias grep='grep --color=auto'
-alias cat='bat'
 alias nv='nvim'
 alias tempd='cd "$(mktemp -d)"'
 alias zq='zoxide query'
 alias zqi='zoxide query --interactive'
-alias nchat='nvim +":CodeCompanionChat" +":wincmd w" +":q"'
-alias mm='micromamba'
 
 # Default editor for programs such as PI
 export VISUAL="nvim"
@@ -162,28 +125,8 @@ eval "$(fzf --bash)"
 export _ZO_RESOLVE_SYMLINKS=1
 eval "$(zoxide init bash)"
 
-# Setup nix
-source /home/kael/.nix-profile/etc/profile.d/nix.sh
-
-# Setup for caching CPM
-export CPM_SOURCE_CACHE=$HOME/.cache/CPM
-
 # Direnv hook and setup
-_direnv_hook() {
-  local previous_exit_status=$?;
-  trap -- '' SIGINT;
-  eval "$("/usr/bin/direnv" export bash)";
-  trap - SIGINT;
-  return $previous_exit_status;
-};
-
-if [[ ";${PROMPT_COMMAND[*]:-};" != *";_direnv_hook;"* ]]; then
-  if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
-    PROMPT_COMMAND=(_direnv_hook "${PROMPT_COMMAND[@]}")
-  else
-    PROMPT_COMMAND="_direnv_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
-  fi
-fi
+command -v direnv >/dev/null && eval "$(direnv hook bash)"
 
 # Custom function to grep and kill processes
 pz() {
@@ -363,31 +306,6 @@ gfile() {
 }
 
 # Use nvim fzf from CLI!
-export FZF_LUA_PATH="~/.local/share/nvim/plugged/fzf-lua"
+export FZF_LUA_PATH="$HOME/.local/share/nvim/plugged/fzf-lua"
 export FZF_LUA_CLI="$FZF_LUA_PATH/scripts/cli.lua"
 alias fgrep="nvim -l $FZF_LUA_CLI live_grep_native"
-
-# Get comfortable with using git log (very powerful)
-# git log -G<regex> --grep=<commit-msg> [-p] [-- <path>]
-
-# >>> mamba initialize >>>
-# !! Contents within this block are managed by 'micromamba shell init' !!
-export MAMBA_EXE="$HOME/bin/micromamba";
-export MAMBA_ROOT_PREFIX="$HOME/micromamba";
-__mamba_setup="$("$MAMBA_EXE" shell hook --shell bash --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__mamba_setup"
-else
-    alias micromamba="$MAMBA_EXE"  # Fallback on help from micromamba activate
-fi
-unset __mamba_setup
-# <<< mamba initialize <<<
-
-# Created by `pipx`
-export PATH="$PATH:/home/kael/.local/bin"
-
-# Android SDK
-export ANDROID_HOME="$HOME/Android/Sdk"
-export ANDROID_SDK_ROOT="$ANDROID_HOME"
-export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"
-export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools"
