@@ -27,6 +27,7 @@
       "systemd.show_status=false"
       "rd.systemd.show_status=false"
       "vt.global_cursor_default=0"
+      "acpi_backlight=native"
     ];
   };
 
@@ -87,6 +88,10 @@
 
   # Nix & GC Settings
   nixpkgs.config.allowUnfree = true;
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.optimise.automatic = true;
   nix.gc = {
     automatic = true;

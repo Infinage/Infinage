@@ -36,6 +36,7 @@ in
     vscode-langservers-extracted
     typescript
     typescript-language-server
+    unstable.nixd
     unstable.go
     unstable.gopls
     unstable.zig
@@ -57,9 +58,10 @@ in
     # Sway / Wayland
     fuzzel
     waybar
-    swaylock
+    swaylock-effects
     swayidle
     pulseaudio
+    wdisplays
 
     # Network / audio / bluetooth
     networkmanagerapplet
@@ -93,6 +95,7 @@ in
     "fzf-lua".source = link ".config/fzf-lua";
     "waybar".source = link ".config/waybar";
     "fuzzel".source = link ".config/fuzzel";
+    "zls.json".source = link ".config/zls.json";
   };
 
   # Enable dark theme

@@ -9,7 +9,12 @@ dotfiles/.gnupg/*
 dotfiles/.config/*
 !dotfiles/.config/nvim
 !dotfiles/.config/clangd
-!dotfiles/.config/qutebrowser
+!dotfiles/.config/foot
+!dotfiles/.config/fuzzel
+!dotfiles/.config/fzf-lua
+!dotfiles/.config/sway
+!dotfiles/.config/waybar
+!dotfiles/.config/zls.json
 
 # Ignore everything under 'dotfiles/.pi' except the tracked config/extensions/skills
 # (pi writes logs, sessions, auth, npm caches etc. here)

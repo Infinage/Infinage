@@ -107,18 +107,9 @@ vim.lsp.config('clangd', {
   },
 })
 
--- Make tailwind LSP complete works without a workspace
-vim.lsp.config('tailwindcss', {
-  capabilities = capabilities,
-  root_dir = function(bufnr, on_dir)
-    local fname = vim.api.nvim_buf_get_name(bufnr)
-    on_dir(vim.fs.dirname(fname))
-  end,
-})
-
 -- Enable all required LSP configs
-vim.lsp.enable({'clangd', 'jedi_language_server', 'bashls', 'lua_ls', 'cmake', 
-  'gopls', 'eslint', 'html', 'tailwindcss', 'ts_ls', 'cssls', 'zls'})
+vim.lsp.enable({'clangd', 'jedi_language_server', 'bashls', 'lua_ls', 
+  'gopls', 'eslint', 'html', 'ts_ls', 'cssls', 'zls', 'nixd'})
 
 -- Setup autocompletion
 cmp.setup {
@@ -160,7 +151,8 @@ lua << EOF
 local ts_supported = { 
     "cpp", "lua", "python", "vim", "vimdoc", "bash", "markdown", 
     "markdown_inline", "cmake", "xml", "json", "dockerfile", 
-    "javascript", "query", "yaml", "go", "html", "css", "zig"
+    "javascript", "query", "yaml", "go", "html", "css", "zig",
+    "nix",
 }
 
 require("nvim-treesitter.install").prefer_git = true

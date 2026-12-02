@@ -126,7 +126,7 @@ export _ZO_RESOLVE_SYMLINKS=1
 eval "$(zoxide init bash)"
 
 # Direnv hook and setup
-command -v direnv >/dev/null && eval "$(direnv hook bash)"
+eval "$(direnv hook bash)"
 
 # Custom function to grep and kill processes
 pz() {
